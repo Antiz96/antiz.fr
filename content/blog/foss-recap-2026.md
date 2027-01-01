@@ -17,7 +17,7 @@ See also the awesome 2026 wrap up of my FOSS mate and friend: [kpcyrd](https://v
 I pushed a total of 2275 packages to Arch Linux repositories.  
 Most of them were packages updates but I also added some new packages to the repositories, such as (but not limited to):
 
-- [librewolf](https://archlinux.org/packages/extra/x86_64/librewolf/) - In collaboration with [kpcyrd](https://vulns.xyz/)
+- [librewolf](https://archlinux.org/packages/extra/x86_64/librewolf/) (in collaboration with [kpcyrd](https://vulns.xyz/))
 - [mangowm](https://archlinux.org/packages/extra/x86_64/mangowm/)
 - [chipass](https://archlinux.org/packages/extra/x86_64/chipass/)
 - [git-pages](https://archlinux.org/packages/extra/x86_64/git-pages/)
@@ -33,9 +33,9 @@ In early 2026, I have [officially been promoted to "full" DevOps](https://lists.
 
 I also made several contributions to the Arch Linux infrastructure this year, such as (but not limited to):
 
-- [Add IaC to deploy and maintain the new finance.archlinux.org server](https://gitlab.archlinux.org/archlinux/infrastructure/-/merge_requests/1160) - metabase server, used to track Arch Linux finances.
-- [Add IaC to deploy and maintain an `arch-img-repro` instance](https://gitlab.archlinux.org/archlinux/infrastructure/-/merge_requests/1245) - The `arch-img-repro` project is a little rebuilder I wrote to verify the reproducibility of Arch Linux images, more details in the [`Reproducible Builds` chapter](#reproducible-builds).
-- [Analysed and fixed an issue with our Security Tracker](https://gitlab.archlinux.org/archlinux/infrastructure/-/merge_requests/1313) - See also [this related issue](https://gitlab.archlinux.org/archlinux/infrastructure/-/work_items/898).
+- [Add IaC to deploy and maintain the new finance.archlinux.org server](https://gitlab.archlinux.org/archlinux/infrastructure/-/merge_requests/1160) (metabase server, used to track Arch Linux finances)
+- [Add IaC to deploy and maintain an `arch-img-repro` instance](https://gitlab.archlinux.org/archlinux/infrastructure/-/merge_requests/1245) (the `arch-img-repro` project is a little rebuilder I wrote to verify the reproducibility of Arch Linux images, more details in the [`Reproducible Builds` chapter](#reproducible-builds))
+- [Analysed and fixed an issue with our Security Tracker](https://gitlab.archlinux.org/archlinux/infrastructure/-/merge_requests/1313) (see also [this related issue](https://gitlab.archlinux.org/archlinux/infrastructure/-/work_items/898))
 
 ### Bumpbuddy
 
@@ -57,7 +57,7 @@ Here's a quick recap of the noticeable changes added this year:
 As a follow-up to the milestones reached at the Bumpbuddy level, I kept working on its integration into our packaging tooling:
 
 - [Add a feature to automatically close Bumpbuddy's 'out-of-date' issue when the matching version of the related package is released](https://gitlab.archlinux.org/archlinux/devtools/-/merge_requests/338).
-- [Prevent releasing a package if the `nvchecker` configuration (used by Bumpbuddy) is not present](https://gitlab.archlinux.org/archlinux/devtools/-/merge_requests/358) - This change is still in discussion, not merged yet.
+- [Prevent releasing a package if the `nvchecker` configuration (used by Bumpbuddy) is not present](https://gitlab.archlinux.org/archlinux/devtools/-/merge_requests/358) (this change is still in discussion, not merged yet)
 
 #### archiso
 
@@ -176,8 +176,8 @@ Arch-Update got 54 new [releases](https://github.com/Antiz96/arch-update/release
    - Turkish
    - Vietnamese
 - New AUR package variants:
-   - [arch-update-bin](https://aur.archlinux.org/packages/arch-update-bin) - Arch-Update package including a pre-compiled binary for the systray applet.
-   - [arch-update-cli](https://aur.archlinux.org/packages/arch-update-cli) - Arch-Update package not including elements related to graphical usage (such as the systray applet, icons, desktop files, etc...).
+   - [arch-update-bin](https://aur.archlinux.org/packages/arch-update-bin): Arch-Update package including a pre-compiled binary for the systray applet.
+   - [arch-update-cli](https://aur.archlinux.org/packages/arch-update-cli): Arch-Update package not including elements related to graphical usage (such as the systray applet, icons, desktop files, etc...).
 
 A sincere thanks to everyone that gave Arch-Update a star, opened issues, feature requests, pull requests or contributed to this project in any other way! :heart:
 
@@ -199,10 +199,10 @@ I wrote 2 blog posts:
 
 I started learning some Rust and wrote (or rewrote) a few projects with it:
 
-- [Oniri](https://github.com/Antiz96/oniri) - A tool that automatically maximizes the only window of a niri workspace (with optional tiling layout mode).
-- [Manora](https://github.com/Antiz96/manora) - A simple CLI & TUI tool to display, download and save man pages as PDF files.
-- [Lungo](https://github.com/Antiz96/lungo) - A simple systray applet to prevent the system from going idle or suspending on demand (including on laptop lid closure).
-- [APS](https://github.com/Antiz96/aps) - A fast and powerful patterns searcher for AUR packages sources.
+- [Oniri](https://github.com/Antiz96/oniri): A tool that automatically maximizes the only window of a niri workspace (with optional tiling layout mode).
+- [Manora](https://github.com/Antiz96/manora): A simple CLI & TUI tool to display, download and save man pages as PDF files.
+- [Lungo](https://github.com/Antiz96/lungo): A simple systray applet to prevent the system from going idle or suspending on demand (including on laptop lid closure).
+- [APS](https://github.com/Antiz96/aps): A fast and powerful patterns searcher for AUR packages sources.
 
 --
 
