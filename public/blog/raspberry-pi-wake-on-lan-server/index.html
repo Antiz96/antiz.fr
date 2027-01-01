@@ -17,7 +17,7 @@
 
   </title>
 
-  <meta name="generator" content="Hugo 0.170.1"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="generator" content="Hugo 0.173.2"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
   <meta name="author" content="Robin Candau" />
   <meta
     name="description"
@@ -352,7 +352,7 @@ After a quick thought, I understood that a power outage occurred during the nigh
       &copy;
       
         Robin Candau
-        2026
+        2027
       
     </li>
     
@@ -476,7 +476,7 @@ It is usually located under the &ldquo;power management&rdquo; or &ldquo;network
 Check instructions from your motherboard vendor.</p>
 <p>Once enabled on the hardware side, the Wake On Lan support has to be enabled on the software side:<br>
 To enable Wake On Lan support on your network adapter, install the <a href="https://repology.org/project/ethtool/versions">ethtool package</a> (if not installed already) and run the following command to enable Wake On Lan support for the current boot:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo ethtool -s eth0 wol g <span style="color:#75715e"># Replace &#34;eth0&#34; by the name of your network adapter</span>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-bash" data-lang="bash"><span style="display:flex"><span>sudo ethtool -s eth0 wol g <span style="color:#75715e"># Replace &#34;eth0&#34; by the name of your network adapter</span>
 </span></span></code></pre></div><p>Then, to enable it persistently, follow the instructions related to the network manager you use:</p>
 <ul>
 <li><a href="https://wiki.debian.org/WakeOnLan#Enabling_WOL">Debian Wiki</a> (contains instructions for <code>ifupdown</code>, specific to Debian)</li>
@@ -491,86 +491,86 @@ Here is the one I wrote:</p>
 By default, a Wake On Lan packet is sent after 6 consecutive fails and there&rsquo;s a wait period of 5 minutes between each try, so that&rsquo;s a total of 30 minutes of downtime.<br>
 I chose to use those not too &ldquo;aggressive&rdquo; values by default so I can still shutdown my servers for maintenance purposes (for instance) without the script being triggered instantly and sending Wake On Lan packets right away. But you can, of course, modify those values to your liking!</p>
 <p>See the comments in the script to adapt it to your needs and environment.</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e">#!/bin/bash
-</span></span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># Replace &#34;Server1/Server2&#34; by the DNS name or IP address of your servers.</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># If you use DNS names and your DNS server is running on the monitored servers (like it&#39;s the case for me), remember to fill in `/etc/hosts` accordingly.</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e">#</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># Then replace &#34;MAC_address_of_the_network_adapter&#34; by the MAC address of the network adapter of the corresponding server.</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># You can find it in the `link/ether` field when running `ip link` on your server.</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e">#</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># You can declare as many servers as you want.</span>
-</span></span><span style="display:flex;"><span>declare -A servers
-</span></span><span style="display:flex;"><span>servers<span style="color:#f92672">[</span><span style="color:#e6db74">&#34;Server1&#34;</span><span style="color:#f92672">]=</span><span style="color:#e6db74">&#34;MAC_address_of_the_network_adapter&#34;</span>
-</span></span><span style="display:flex;"><span>servers<span style="color:#f92672">[</span><span style="color:#e6db74">&#34;Server2&#34;</span><span style="color:#f92672">]=</span><span style="color:#e6db74">&#34;MAC_address_of_the_network_adapter&#34;</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>declare -A fail_counter
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># This log file is used to collect logs for sent Wake On Lan packets.</span>
-</span></span><span style="display:flex;"><span>logfile<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;/var/log/monitor-servers-wakeonlan/wol_packet.log&#34;</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#66d9ef">while</span> true; <span style="color:#66d9ef">do</span>
-</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">for</span> server in <span style="color:#e6db74">&#34;</span><span style="color:#e6db74">${</span>!servers[@]<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span>; <span style="color:#66d9ef">do</span>
-</span></span><span style="display:flex;"><span>                <span style="color:#66d9ef">if</span> ping -c1 <span style="color:#e6db74">&#34;</span><span style="color:#e6db74">${</span>server<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span> &amp;&gt;/dev/null; <span style="color:#66d9ef">then</span>
-</span></span><span style="display:flex;"><span>                        fail_counter<span style="color:#f92672">[</span><span style="color:#e6db74">&#34;</span><span style="color:#e6db74">${</span>server<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span><span style="color:#f92672">]=</span><span style="color:#ae81ff">0</span>
-</span></span><span style="display:flex;"><span>                        echo <span style="color:#e6db74">&#34;</span><span style="color:#e6db74">${</span>server<span style="color:#e6db74">}</span><span style="color:#e6db74"> fail counter: </span><span style="color:#e6db74">${</span>fail_counter[<span style="color:#e6db74">&#34;</span><span style="color:#e6db74">${</span>server<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span>]<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span>
-</span></span><span style="display:flex;"><span>                <span style="color:#66d9ef">else</span>
-</span></span><span style="display:flex;"><span>                        fail_counter<span style="color:#f92672">[</span><span style="color:#e6db74">&#34;</span><span style="color:#e6db74">${</span>server<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span><span style="color:#f92672">]=</span><span style="color:#66d9ef">$((</span>fail_counter<span style="color:#f92672">[</span><span style="color:#e6db74">&#34;</span><span style="color:#e6db74">${</span>server<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span><span style="color:#f92672">]</span> <span style="color:#f92672">+</span> <span style="color:#ae81ff">1</span><span style="color:#66d9ef">))</span>
-</span></span><span style="display:flex;"><span>                        echo <span style="color:#e6db74">&#34;</span><span style="color:#e6db74">${</span>server<span style="color:#e6db74">}</span><span style="color:#e6db74"> fail counter: </span><span style="color:#e6db74">${</span>fail_counter[<span style="color:#e6db74">&#34;</span><span style="color:#e6db74">${</span>server<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span>]<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>                        <span style="color:#75715e"># Here is defined the number of consecutive fails needed to send a Wake On Lan packet.</span>
-</span></span><span style="display:flex;"><span>                        <span style="color:#75715e"># You can adapt it if needed.</span>
-</span></span><span style="display:flex;"><span>                        <span style="color:#66d9ef">if</span> <span style="color:#f92672">[</span> <span style="color:#e6db74">&#34;</span><span style="color:#e6db74">${</span>fail_counter[<span style="color:#e6db74">&#34;</span><span style="color:#e6db74">${</span>server<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span>]<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span> -eq <span style="color:#ae81ff">6</span> <span style="color:#f92672">]</span>; <span style="color:#66d9ef">then</span>
-</span></span><span style="display:flex;"><span>                                wakeonlan <span style="color:#e6db74">&#34;</span><span style="color:#e6db74">${</span>servers[<span style="color:#e6db74">&#34;</span><span style="color:#e6db74">${</span>server<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span>]<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span> <span style="color:#f92672">&amp;&amp;</span> echo <span style="color:#e6db74">&#34;</span><span style="color:#66d9ef">$(</span>date<span style="color:#66d9ef">)</span><span style="color:#e6db74"> - Wake On Lan packet sent to </span><span style="color:#e6db74">${</span>server<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span> &gt;&gt; <span style="color:#e6db74">&#34;</span><span style="color:#e6db74">${</span>logfile<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span> <span style="color:#f92672">||</span> echo <span style="color:#e6db74">&#34;</span><span style="color:#66d9ef">$(</span>date<span style="color:#66d9ef">)</span><span style="color:#e6db74"> - Error sending a Wake On Lan packet to </span><span style="color:#e6db74">${</span>server<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span> &gt;&gt; <span style="color:#e6db74">&#34;</span><span style="color:#e6db74">${</span>logfile<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span>
-</span></span><span style="display:flex;"><span>                                fail_counter<span style="color:#f92672">[</span><span style="color:#e6db74">&#34;</span><span style="color:#e6db74">${</span>server<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span><span style="color:#f92672">]=</span><span style="color:#66d9ef">$((</span>fail_counter<span style="color:#f92672">[</span><span style="color:#e6db74">&#34;</span><span style="color:#e6db74">${</span>server<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span><span style="color:#f92672">]</span> <span style="color:#f92672">-</span> <span style="color:#ae81ff">1</span><span style="color:#66d9ef">))</span>
-</span></span><span style="display:flex;"><span>                        <span style="color:#66d9ef">fi</span>
-</span></span><span style="display:flex;"><span>                <span style="color:#66d9ef">fi</span>
-</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">done</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>        <span style="color:#75715e"># Here is defined the wait time period between each try (in seconds).</span>
-</span></span><span style="display:flex;"><span>        <span style="color:#75715e"># You can adapt it if needed.</span>
-</span></span><span style="display:flex;"><span>        sleep <span style="color:#ae81ff">300</span>
-</span></span><span style="display:flex;"><span><span style="color:#66d9ef">done</span>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-bash" data-lang="bash"><span style="display:flex"><span><span style="color:#75715e">#!/bin/bash
+</span></span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># Replace &#34;Server1/Server2&#34; by the DNS name or IP address of your servers.</span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># If you use DNS names and your DNS server is running on the monitored servers (like it&#39;s the case for me), remember to fill in `/etc/hosts` accordingly.</span>
+</span></span><span style="display:flex"><span><span style="color:#75715e">#</span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># Then replace &#34;MAC_address_of_the_network_adapter&#34; by the MAC address of the network adapter of the corresponding server.</span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># You can find it in the `link/ether` field when running `ip link` on your server.</span>
+</span></span><span style="display:flex"><span><span style="color:#75715e">#</span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># You can declare as many servers as you want.</span>
+</span></span><span style="display:flex"><span>declare -A servers
+</span></span><span style="display:flex"><span>servers<span style="color:#f92672">[</span><span style="color:#e6db74">&#34;Server1&#34;</span><span style="color:#f92672">]=</span><span style="color:#e6db74">&#34;MAC_address_of_the_network_adapter&#34;</span>
+</span></span><span style="display:flex"><span>servers<span style="color:#f92672">[</span><span style="color:#e6db74">&#34;Server2&#34;</span><span style="color:#f92672">]=</span><span style="color:#e6db74">&#34;MAC_address_of_the_network_adapter&#34;</span>
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span>declare -A fail_counter
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># This log file is used to collect logs for sent Wake On Lan packets.</span>
+</span></span><span style="display:flex"><span>logfile<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;/var/log/monitor-servers-wakeonlan/wol_packet.log&#34;</span>
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#66d9ef">while</span> true; <span style="color:#66d9ef">do</span>
+</span></span><span style="display:flex"><span>        <span style="color:#66d9ef">for</span> server in <span style="color:#e6db74">&#34;</span><span style="color:#e6db74">${</span>!servers[@]<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span>; <span style="color:#66d9ef">do</span>
+</span></span><span style="display:flex"><span>                <span style="color:#66d9ef">if</span> ping -c1 <span style="color:#e6db74">&#34;</span><span style="color:#e6db74">${</span>server<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span> &amp;&gt;/dev/null; <span style="color:#66d9ef">then</span>
+</span></span><span style="display:flex"><span>                        fail_counter<span style="color:#f92672">[</span><span style="color:#e6db74">&#34;</span><span style="color:#e6db74">${</span>server<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span><span style="color:#f92672">]=</span><span style="color:#ae81ff">0</span>
+</span></span><span style="display:flex"><span>                        echo <span style="color:#e6db74">&#34;</span><span style="color:#e6db74">${</span>server<span style="color:#e6db74">}</span><span style="color:#e6db74"> fail counter: </span><span style="color:#e6db74">${</span>fail_counter[<span style="color:#e6db74">&#34;</span><span style="color:#e6db74">${</span>server<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span>]<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex"><span>                <span style="color:#66d9ef">else</span>
+</span></span><span style="display:flex"><span>                        fail_counter<span style="color:#f92672">[</span><span style="color:#e6db74">&#34;</span><span style="color:#e6db74">${</span>server<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span><span style="color:#f92672">]=</span><span style="color:#66d9ef">$((</span>fail_counter<span style="color:#f92672">[</span><span style="color:#e6db74">&#34;</span><span style="color:#e6db74">${</span>server<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span><span style="color:#f92672">]</span> <span style="color:#f92672">+</span> <span style="color:#ae81ff">1</span><span style="color:#66d9ef">))</span>
+</span></span><span style="display:flex"><span>                        echo <span style="color:#e6db74">&#34;</span><span style="color:#e6db74">${</span>server<span style="color:#e6db74">}</span><span style="color:#e6db74"> fail counter: </span><span style="color:#e6db74">${</span>fail_counter[<span style="color:#e6db74">&#34;</span><span style="color:#e6db74">${</span>server<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span>]<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span>                        <span style="color:#75715e"># Here is defined the number of consecutive fails needed to send a Wake On Lan packet.</span>
+</span></span><span style="display:flex"><span>                        <span style="color:#75715e"># You can adapt it if needed.</span>
+</span></span><span style="display:flex"><span>                        <span style="color:#66d9ef">if</span> <span style="color:#f92672">[</span> <span style="color:#e6db74">&#34;</span><span style="color:#e6db74">${</span>fail_counter[<span style="color:#e6db74">&#34;</span><span style="color:#e6db74">${</span>server<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span>]<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span> -eq <span style="color:#ae81ff">6</span> <span style="color:#f92672">]</span>; <span style="color:#66d9ef">then</span>
+</span></span><span style="display:flex"><span>                                wakeonlan <span style="color:#e6db74">&#34;</span><span style="color:#e6db74">${</span>servers[<span style="color:#e6db74">&#34;</span><span style="color:#e6db74">${</span>server<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span>]<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span> <span style="color:#f92672">&amp;&amp;</span> echo <span style="color:#e6db74">&#34;</span><span style="color:#66d9ef">$(</span>date<span style="color:#66d9ef">)</span><span style="color:#e6db74"> - Wake On Lan packet sent to </span><span style="color:#e6db74">${</span>server<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span> &gt;&gt; <span style="color:#e6db74">&#34;</span><span style="color:#e6db74">${</span>logfile<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span> <span style="color:#f92672">||</span> echo <span style="color:#e6db74">&#34;</span><span style="color:#66d9ef">$(</span>date<span style="color:#66d9ef">)</span><span style="color:#e6db74"> - Error sending a Wake On Lan packet to </span><span style="color:#e6db74">${</span>server<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span> &gt;&gt; <span style="color:#e6db74">&#34;</span><span style="color:#e6db74">${</span>logfile<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex"><span>                                fail_counter<span style="color:#f92672">[</span><span style="color:#e6db74">&#34;</span><span style="color:#e6db74">${</span>server<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span><span style="color:#f92672">]=</span><span style="color:#66d9ef">$((</span>fail_counter<span style="color:#f92672">[</span><span style="color:#e6db74">&#34;</span><span style="color:#e6db74">${</span>server<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span><span style="color:#f92672">]</span> <span style="color:#f92672">-</span> <span style="color:#ae81ff">1</span><span style="color:#66d9ef">))</span>
+</span></span><span style="display:flex"><span>                        <span style="color:#66d9ef">fi</span>
+</span></span><span style="display:flex"><span>                <span style="color:#66d9ef">fi</span>
+</span></span><span style="display:flex"><span>        <span style="color:#66d9ef">done</span>
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span>        <span style="color:#75715e"># Here is defined the wait time period between each try (in seconds).</span>
+</span></span><span style="display:flex"><span>        <span style="color:#75715e"># You can adapt it if needed.</span>
+</span></span><span style="display:flex"><span>        sleep <span style="color:#ae81ff">300</span>
+</span></span><span style="display:flex"><span><span style="color:#66d9ef">done</span>
 </span></span></code></pre></div><p>Finally, we can create a systemd service to launch the script automatically at boot (given that your Linux distribution uses systemd as its init system. If not, check your init system&rsquo;s documentation).</p>
 <p>Here&rsquo;s the one I wrote, under <code>/etc/systemd/system/monitor-servers-wakeonlan.service</code>:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>[Unit]
-</span></span><span style="display:flex;"><span>Description=Monitor physical servers responsiveness and power them back on if needed
-</span></span><span style="display:flex;"><span>After=network-online.target
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>[Service]
-</span></span><span style="display:flex;"><span>Type=oneshot
-</span></span><span style="display:flex;"><span>ExecStart=/path/to/the/script # Adapt this line to the path of your script
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>[Install]
-</span></span><span style="display:flex;"><span>WantedBy=default.target
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-text" data-lang="text"><span style="display:flex"><span>[Unit]
+</span></span><span style="display:flex"><span>Description=Monitor physical servers responsiveness and power them back on if needed
+</span></span><span style="display:flex"><span>After=network-online.target
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span>[Service]
+</span></span><span style="display:flex"><span>Type=oneshot
+</span></span><span style="display:flex"><span>ExecStart=/path/to/the/script # Adapt this line to the path of your script
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span>[Install]
+</span></span><span style="display:flex"><span>WantedBy=default.target
 </span></span></code></pre></div><p>Then start the service and enable it at boot:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo systemctl enable --now monitor-servers-wakeonlan.service
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-bash" data-lang="bash"><span style="display:flex"><span>sudo systemctl enable --now monitor-servers-wakeonlan.service
 </span></span></code></pre></div><p>Since the script is launched via a systemd service, you can see the output in real time with <code>journalctl</code> / <code>systemctl status</code>:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>$ sudo systemctl status monitor-servers-wakeonlan.service
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>● monitor-servers-wakeonlan.service - Run the script that monitors physical servers<span style="color:#960050;background-color:#1e0010">&#39;</span> responsiveness and power them back on <span style="color:#66d9ef">if</span> needed
-</span></span><span style="display:flex;"><span>     Loaded: loaded <span style="color:#f92672">(</span>/etc/systemd/system/monitor-servers-wakeonlan.service; enabled; preset: enabled<span style="color:#f92672">)</span>
-</span></span><span style="display:flex;"><span>     Active: activating <span style="color:#f92672">(</span>start<span style="color:#f92672">)</span> since Wed 2023-09-20 14:15:24 CEST; <span style="color:#ae81ff">1</span> month <span style="color:#ae81ff">6</span> days ago
-</span></span><span style="display:flex;"><span>   Main PID: <span style="color:#ae81ff">492</span> <span style="color:#f92672">(</span>monitor-servers<span style="color:#f92672">)</span>
-</span></span><span style="display:flex;"><span>      Tasks: <span style="color:#ae81ff">2</span> <span style="color:#f92672">(</span>limit: 963<span style="color:#f92672">)</span>
-</span></span><span style="display:flex;"><span>     Memory: 2.7M
-</span></span><span style="display:flex;"><span>        CPU: 11.972s
-</span></span><span style="display:flex;"><span>     CGroup: /system.slice/monitor-servers-wakeonlan.service
-</span></span><span style="display:flex;"><span>             ├─  <span style="color:#ae81ff">492</span> /bin/bash /usr/local/bin/monitor-servers-wakeonlan
-</span></span><span style="display:flex;"><span>             └─20701 sleep <span style="color:#ae81ff">300</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Oct <span style="color:#ae81ff">27</span> 12:46:23 rasp01.rc monitor-servers-wakeonlan<span style="color:#f92672">[</span>492<span style="color:#f92672">]</span>: pmx02.rc fail counter: <span style="color:#ae81ff">0</span>
-</span></span><span style="display:flex;"><span>Oct <span style="color:#ae81ff">27</span> 12:46:23 rasp01.rc monitor-servers-wakeonlan<span style="color:#f92672">[</span>492<span style="color:#f92672">]</span>: pmx01.rc fail counter: <span style="color:#ae81ff">0</span>
-</span></span><span style="display:flex;"><span>Oct <span style="color:#ae81ff">27</span> 12:51:23 rasp01.rc monitor-servers-wakeonlan<span style="color:#f92672">[</span>492<span style="color:#f92672">]</span>: pmx02.rc fail counter: <span style="color:#ae81ff">0</span>
-</span></span><span style="display:flex;"><span>Oct <span style="color:#ae81ff">27</span> 12:51:23 rasp01.rc monitor-servers-wakeonlan<span style="color:#f92672">[</span>492<span style="color:#f92672">]</span>: pmx01.rc fail counter: <span style="color:#ae81ff">0</span>
-</span></span><span style="display:flex;"><span>Oct <span style="color:#ae81ff">27</span> 12:56:23 rasp01.rc monitor-servers-wakeonlan<span style="color:#f92672">[</span>492<span style="color:#f92672">]</span>: pmx02.rc fail counter: <span style="color:#ae81ff">0</span>
-</span></span><span style="display:flex;"><span>Oct <span style="color:#ae81ff">27</span> 12:56:23 rasp01.rc monitor-servers-wakeonlan<span style="color:#f92672">[</span>492<span style="color:#f92672">]</span>: pmx01.rc fail counter: <span style="color:#ae81ff">0</span>
-</span></span><span style="display:flex;"><span>Oct <span style="color:#ae81ff">27</span> 13:01:23 rasp01.rc monitor-servers-wakeonlan<span style="color:#f92672">[</span>492<span style="color:#f92672">]</span>: pmx02.rc fail counter: <span style="color:#ae81ff">0</span>
-</span></span><span style="display:flex;"><span>Oct <span style="color:#ae81ff">27</span> 13:01:23 rasp01.rc monitor-servers-wakeonlan<span style="color:#f92672">[</span>492<span style="color:#f92672">]</span>: pmx01.rc fail counter: <span style="color:#ae81ff">0</span>
-</span></span><span style="display:flex;"><span>Oct <span style="color:#ae81ff">27</span> 13:06:23 rasp01.rc monitor-servers-wakeonlan<span style="color:#f92672">[</span>492<span style="color:#f92672">]</span>: pmx02.rc fail counter: <span style="color:#ae81ff">0</span>
-</span></span><span style="display:flex;"><span>Oct <span style="color:#ae81ff">27</span> 13:06:23 rasp01.rc monitor-servers-wakeonlan<span style="color:#f92672">[</span>492<span style="color:#f92672">]</span>: pmx01.rc fail counter: <span style="color:#ae81ff">0</span>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-bash" data-lang="bash"><span style="display:flex"><span>$ sudo systemctl status monitor-servers-wakeonlan.service
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span>● monitor-servers-wakeonlan.service - Run the script that monitors physical servers<span style="color:#960050;background-color:#1e0010">&#39;</span> responsiveness and power them back on <span style="color:#66d9ef">if</span> needed
+</span></span><span style="display:flex"><span>     Loaded: loaded <span style="color:#f92672">(</span>/etc/systemd/system/monitor-servers-wakeonlan.service; enabled; preset: enabled<span style="color:#f92672">)</span>
+</span></span><span style="display:flex"><span>     Active: activating <span style="color:#f92672">(</span>start<span style="color:#f92672">)</span> since Wed 2023-09-20 14:15:24 CEST; <span style="color:#ae81ff">1</span> month <span style="color:#ae81ff">6</span> days ago
+</span></span><span style="display:flex"><span>   Main PID: <span style="color:#ae81ff">492</span> <span style="color:#f92672">(</span>monitor-servers<span style="color:#f92672">)</span>
+</span></span><span style="display:flex"><span>      Tasks: <span style="color:#ae81ff">2</span> <span style="color:#f92672">(</span>limit: 963<span style="color:#f92672">)</span>
+</span></span><span style="display:flex"><span>     Memory: 2.7M
+</span></span><span style="display:flex"><span>        CPU: 11.972s
+</span></span><span style="display:flex"><span>     CGroup: /system.slice/monitor-servers-wakeonlan.service
+</span></span><span style="display:flex"><span>             ├─  <span style="color:#ae81ff">492</span> /bin/bash /usr/local/bin/monitor-servers-wakeonlan
+</span></span><span style="display:flex"><span>             └─20701 sleep <span style="color:#ae81ff">300</span>
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span>Oct <span style="color:#ae81ff">27</span> 12:46:23 rasp01.rc monitor-servers-wakeonlan<span style="color:#f92672">[</span>492<span style="color:#f92672">]</span>: pmx02.rc fail counter: <span style="color:#ae81ff">0</span>
+</span></span><span style="display:flex"><span>Oct <span style="color:#ae81ff">27</span> 12:46:23 rasp01.rc monitor-servers-wakeonlan<span style="color:#f92672">[</span>492<span style="color:#f92672">]</span>: pmx01.rc fail counter: <span style="color:#ae81ff">0</span>
+</span></span><span style="display:flex"><span>Oct <span style="color:#ae81ff">27</span> 12:51:23 rasp01.rc monitor-servers-wakeonlan<span style="color:#f92672">[</span>492<span style="color:#f92672">]</span>: pmx02.rc fail counter: <span style="color:#ae81ff">0</span>
+</span></span><span style="display:flex"><span>Oct <span style="color:#ae81ff">27</span> 12:51:23 rasp01.rc monitor-servers-wakeonlan<span style="color:#f92672">[</span>492<span style="color:#f92672">]</span>: pmx01.rc fail counter: <span style="color:#ae81ff">0</span>
+</span></span><span style="display:flex"><span>Oct <span style="color:#ae81ff">27</span> 12:56:23 rasp01.rc monitor-servers-wakeonlan<span style="color:#f92672">[</span>492<span style="color:#f92672">]</span>: pmx02.rc fail counter: <span style="color:#ae81ff">0</span>
+</span></span><span style="display:flex"><span>Oct <span style="color:#ae81ff">27</span> 12:56:23 rasp01.rc monitor-servers-wakeonlan<span style="color:#f92672">[</span>492<span style="color:#f92672">]</span>: pmx01.rc fail counter: <span style="color:#ae81ff">0</span>
+</span></span><span style="display:flex"><span>Oct <span style="color:#ae81ff">27</span> 13:01:23 rasp01.rc monitor-servers-wakeonlan<span style="color:#f92672">[</span>492<span style="color:#f92672">]</span>: pmx02.rc fail counter: <span style="color:#ae81ff">0</span>
+</span></span><span style="display:flex"><span>Oct <span style="color:#ae81ff">27</span> 13:01:23 rasp01.rc monitor-servers-wakeonlan<span style="color:#f92672">[</span>492<span style="color:#f92672">]</span>: pmx01.rc fail counter: <span style="color:#ae81ff">0</span>
+</span></span><span style="display:flex"><span>Oct <span style="color:#ae81ff">27</span> 13:06:23 rasp01.rc monitor-servers-wakeonlan<span style="color:#f92672">[</span>492<span style="color:#f92672">]</span>: pmx02.rc fail counter: <span style="color:#ae81ff">0</span>
+</span></span><span style="display:flex"><span>Oct <span style="color:#ae81ff">27</span> 13:06:23 rasp01.rc monitor-servers-wakeonlan<span style="color:#f92672">[</span>492<span style="color:#f92672">]</span>: pmx01.rc fail counter: <span style="color:#ae81ff">0</span>
 </span></span></code></pre></div><p>You can also stop the script&rsquo;s execution if needed by simply stopping the associated service:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo systemctl stop monitor-servers-wakeonlan.service
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-bash" data-lang="bash"><span style="display:flex"><span>sudo systemctl stop monitor-servers-wakeonlan.service
 </span></span></code></pre></div><h2 id="conclusion">Conclusion</h2>
 <p>So this is it! A simple, easy and cheap solution to monitor your servers&rsquo; responsiveness and power them back on automatically if needed.</p>
 <p>However, while this solution works to power servers back on after a power outage, it does not prevent them to be brutally shut down when the power loss occurs.<br>
@@ -597,7 +597,7 @@ For a proper tolerance to short power outage and a proper shutdown for your serv
       &copy;
       
         Robin Candau
-        2026
+        2027
       
     </li>
     

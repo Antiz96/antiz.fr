@@ -6,7 +6,24 @@
     <description>Recent content in Blog on Robin Candau</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
-    <lastBuildDate>Tue, 21 Apr 2026 22:30:00 +0200</lastBuildDate><atom:link href="https://antiz.fr/blog/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Fri, 01 Jan 2027 10:30:00 +0200</lastBuildDate><atom:link href="https://antiz.fr/blog/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>FOSS Recap 2026</title>
+      <link>https://antiz.fr/blog/foss-recap-2026/</link>
+      <pubDate>Fri, 01 Jan 2027 10:30:00 +0200</pubDate>
+      
+      <guid>https://antiz.fr/blog/foss-recap-2026/</guid>
+      
+        <description>&lt;p&gt;Hey everyone! &amp;#x1f44b;&lt;/p&gt;
+&lt;p&gt;As usual, here is a recap of all the noticeable FOSS related stuff I had the chance to work on in 2026. &amp;#x1f604;&lt;/p&gt;
+&lt;p&gt;See also the awesome 2026 wrap up of my FOSS mate and friend: &lt;a href=&#34;https://vulns.xyz/2026/12/2026-wrapped/&#34;&gt;kpcyrd&lt;/a&gt;.&lt;/p&gt;
+&lt;h2 id=&#34;arch-linux&#34;&gt;Arch Linux&lt;/h2&gt;
+&lt;h3 id=&#34;packaging&#34;&gt;Packaging&lt;/h3&gt;
+&lt;p&gt;I pushed a total of 2275 packages to Arch Linux repositories.&lt;br&gt;
+Most of them were packages updates but I also added some new packages to the repositories, such as (but not limited to):&lt;/p&gt;</description>
+      
+    </item>
+    
     <item>
       <title>Arch Linux now has a bit-for-bit reproducible Docker image</title>
       <link>https://antiz.fr/blog/archlinux-now-has-a-reproducible-docker-image/</link>

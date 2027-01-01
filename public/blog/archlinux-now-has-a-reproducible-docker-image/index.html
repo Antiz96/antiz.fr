@@ -17,7 +17,7 @@
 
   </title>
 
-  <meta name="generator" content="Hugo 0.170.1"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="generator" content="Hugo 0.173.2"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
   <meta name="author" content="Robin Candau" />
   <meta
     name="description"
@@ -350,7 +350,7 @@ The reason for this is due to one noticeable caveat: to ensure reproducibility, 
       &copy;
       
         Robin Candau
-        2026
+        2027
       
     </li>
     
@@ -463,25 +463,25 @@ Documentation to reproduce this Docker image is available <a href="https://gitla
 <ul>
 <li>Set <code>SOURCE_DATE_EPOCH</code> and honor it in the <code>org.opencontainers.image.created</code> LABEL in the Dockerfile</li>
 </ul>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>TYPE    NAME                  INPUT-0    INPUT-1
-</span></span><span style="display:flex;"><span>Cfg     ctx:/config/config    ?          ?
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-text" data-lang="text"><span style="display:flex"><span>TYPE    NAME                  INPUT-0    INPUT-1
+</span></span><span style="display:flex"><span>Cfg     ctx:/config/config    ?          ?
 </span></span></code></pre></div><ul>
 <li>Remove the ldconfig auxiliary cache file (which introduces non-determinism) from the built image in the Dockerfile:</li>
 </ul>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>TYPE    NAME                            INPUT-0                                                             INPUT-1
-</span></span><span style="display:flex;"><span>File    var/cache/ldconfig/aux-cache    656b08db599dbbd9eb0ec663172392023285ed6598f74a55326a3d95cdd5f5d0    ffee92304701425a85c2aff3ade5668e64bf0cc381cfe0a5cd3c0f4935114195
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-text" data-lang="text"><span style="display:flex"><span>TYPE    NAME                            INPUT-0                                                             INPUT-1
+</span></span><span style="display:flex"><span>File    var/cache/ldconfig/aux-cache    656b08db599dbbd9eb0ec663172392023285ed6598f74a55326a3d95cdd5f5d0    ffee92304701425a85c2aff3ade5668e64bf0cc381cfe0a5cd3c0f4935114195
 </span></span></code></pre></div><ul>
 <li>Normalize timestamps during <code>docker build</code> / <code>podman build</code> using the <code>--source-date-epoch=$SOURCE_DATE_EPOCH</code> and <code>--rewrite-timestamp</code> options:</li>
 </ul>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>TYPE    NAME                 INPUT-0                          INPUT-1
-</span></span><span style="display:flex;"><span>File    etc/                 2026-03-31 07:57:46 +0000 UTC    2026-03-31 07:59:21 +0000 UTC
-</span></span><span style="display:flex;"><span>File    etc/ld.so.cache      2026-03-31 07:57:46 +0000 UTC    2026-03-31 07:59:21 +0000 UTC
-</span></span><span style="display:flex;"><span>File    etc/os-release       2026-03-31 07:57:46 +0000 UTC    2026-03-31 07:59:21 +0000 UTC
-</span></span><span style="display:flex;"><span>File    sys/                 2026-03-31 07:57:46 +0000 UTC    2026-03-31 07:59:21 +0000 UTC
-</span></span><span style="display:flex;"><span>File    var/cache/           2026-03-31 07:57:46 +0000 UTC    2026-03-31 07:59:21 +0000 UTC
-</span></span><span style="display:flex;"><span>File    var/cache/ldconfig/  2026-03-31 07:57:46 +0000 UTC    2026-03-31 07:59:21 +0000 UTC
-</span></span><span style="display:flex;"><span>File    proc/                2026-03-31 07:57:46 +0000 UTC    2026-03-31 07:59:21 +0000 UTC
-</span></span><span style="display:flex;"><span>File    dev/                 2026-03-31 07:57:46 +0000 UTC    2026-03-31 07:59:21 +0000 UTC
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-text" data-lang="text"><span style="display:flex"><span>TYPE    NAME                 INPUT-0                          INPUT-1
+</span></span><span style="display:flex"><span>File    etc/                 2026-03-31 07:57:46 +0000 UTC    2026-03-31 07:59:21 +0000 UTC
+</span></span><span style="display:flex"><span>File    etc/ld.so.cache      2026-03-31 07:57:46 +0000 UTC    2026-03-31 07:59:21 +0000 UTC
+</span></span><span style="display:flex"><span>File    etc/os-release       2026-03-31 07:57:46 +0000 UTC    2026-03-31 07:59:21 +0000 UTC
+</span></span><span style="display:flex"><span>File    sys/                 2026-03-31 07:57:46 +0000 UTC    2026-03-31 07:59:21 +0000 UTC
+</span></span><span style="display:flex"><span>File    var/cache/           2026-03-31 07:57:46 +0000 UTC    2026-03-31 07:59:21 +0000 UTC
+</span></span><span style="display:flex"><span>File    var/cache/ldconfig/  2026-03-31 07:57:46 +0000 UTC    2026-03-31 07:59:21 +0000 UTC
+</span></span><span style="display:flex"><span>File    proc/                2026-03-31 07:57:46 +0000 UTC    2026-03-31 07:59:21 +0000 UTC
+</span></span><span style="display:flex"><span>File    dev/                 2026-03-31 07:57:46 +0000 UTC    2026-03-31 07:59:21 +0000 UTC
 </span></span></code></pre></div><p>You can check <a href="https://gitlab.archlinux.org/archlinux/archlinux-docker/-/merge_requests/96/diffs">the related change set in our archlinux-docker repository</a> for more details.<br>
 Thanks to <a href="https://hegreberg.io/">Mark</a> for his help on that front!</p>
 <p>This represents yet another meaningful achievement regarding our general &ldquo;reproducible builds&rdquo; efforts and I&rsquo;m already looking forward to the next step! &#x1f917;</p>
@@ -508,7 +508,7 @@ Thanks to <a href="https://hegreberg.io/">Mark</a> for his help on that front!</
       &copy;
       
         Robin Candau
-        2026
+        2027
       
     </li>
     
