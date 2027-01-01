@@ -1,6 +1,6 @@
 # Global parameters
 baseURL = "https://antiz.fr/"
-languageCode = "en-us"
+locale = "en-us"
 title = "Robin Candau"
 theme = "anatole" 
 enableEmoji = true
