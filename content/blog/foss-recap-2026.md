@@ -20,7 +20,8 @@ Most of them were packages updates but I also added some new packages to the rep
 - [librewolf](https://archlinux.org/packages/extra/x86_64/librewolf/) - In collaboration with [kpcyrd](https://vulns.xyz/)
 - [mangowm](https://archlinux.org/packages/extra/x86_64/mangowm/)
 - [chipass](https://archlinux.org/packages/extra/x86_64/chipass/)
-- [git-pages](https://archlinux.org/packages/extra/x86_64/git-pages/) / [git-pages-cli](https://archlinux.org/packages/extra/x86_64/git-pages-cli/)
+- [git-pages](https://archlinux.org/packages/extra/x86_64/git-pages/)
+- [git-pages-cli](https://archlinux.org/packages/extra/x86_64/git-pages-cli/)
 - [umbriel](https://archlinux.org/packages/extra/x86_64/umbriel/)
 - [luciole](https://archlinux.org/packages/extra/x86_64/luciole/)
 - [diffoci](https://archlinux.org/packages/extra/x86_64/diffoci/)
@@ -30,9 +31,9 @@ Most of them were packages updates but I also added some new packages to the rep
 In 2025, I [joined the Arch Linux DevOps team](https://lists.archlinux.org/archives/list/arch-devops@lists.archlinux.org/thread/NJWIMB5KNBOCTWVCGTQTO7OF6XHRKWHX/) as a "junior" DevOps.  
 In early 2026, I have [officially been promoted to "full" DevOps](https://lists.archlinux.org/archives/list/arch-devops@lists.archlinux.org/thread/T4O2XBO3YQMWDD6GUMOCCOPB7MRIGCRX/)! :partying_face:
 
-I made several contributions to the Arch Linux infrastructure, such as (but not limited to):
+I also made several contributions to the Arch Linux infrastructure this year, such as (but not limited to):
 
-- [Add IaC to deploy and maintain the new finance.archlinux.org server](https://gitlab.archlinux.org/archlinux/infrastructure/-/merge_requests/921) - metabase server, used to track Arch Linux finances.
+- [Add IaC to deploy and maintain the new finance.archlinux.org server](https://gitlab.archlinux.org/archlinux/infrastructure/-/merge_requests/1160) - metabase server, used to track Arch Linux finances.
 - [Add IaC to deploy and maintain an `arch-img-repro` instance](https://gitlab.archlinux.org/archlinux/infrastructure/-/merge_requests/1245) - The `arch-img-repro` project is a little rebuilder I wrote to verify the reproducibility of Arch Linux images, more details in the [`Reproducible Builds` chapter](#reproducible-builds).
 - [Analysed and fixed an issue with our Security Tracker](https://gitlab.archlinux.org/archlinux/infrastructure/-/merge_requests/1313) - See also [this related issue](https://gitlab.archlinux.org/archlinux/infrastructure/-/work_items/898).
 
