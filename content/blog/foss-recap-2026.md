@@ -107,13 +107,14 @@ On the Arch Linux side, the noticeable achievement are:
 In a broader scope:
 
 - I joined the [Reproducible Builds summit 2026 in Gothenburg, Sweden](https://reproducible-builds.org/events/gothenburg2026/)
+- I got credited as one of the contributors / authors of the [SOURCE_DATE_EPOCH specification](https://reproducible-builds.org/specs/source-date-epoch/).
 - I got some of my Reproducible Builds related work and patches covered in some of the <https://reproducible-builds.org> monthly reports:
    - [March 2026](https://reproducible-builds.org/reports/2026-03/)
    - [April 2026](https://reproducible-builds.org/reports/2026-04/)
    - [August 2026](https://reproducible-builds.org/reports/2026-08/)
    - [October 2026](https://reproducible-builds.org/reports/2026-10/)
    - [December 2026](https://reproducible-builds.org/reports/2026-12/)
-- I got credited as one of the contributors / authors of the [SOURCE_DATE_EPOCH specification](https://reproducible-builds.org/specs/source-date-epoch/).
+
 ## Alpine Linux
 
 ### Packaging
@@ -184,9 +185,9 @@ A sincere thanks to everyone that gave Arch-Update a star, opened issues, featur
 I attended some FOSS related events:
 
 - [FOSDEM](https://archive.fosdem.org/2026/), during which I:
-    - Gave a [talk about Arch Linux package sources handling regarding supply chain security](https://archive.fosdem.org/2026/schedule/event/FFWA7E-transparent-sources-for-arch-linux-packages/).
-    - Organized an [Arch Linux meetup BOF](https://archive.fosdem.org/2026/schedule/event/LMBYTE-arch-linux-meetup-bof/).
-    - Participated to a [Reproducible Build meetup BOF](https://archive.fosdem.org/2026/schedule/event/8ETZS3-reproducible_builds_meetup/).
+   - Gave a [talk about Arch Linux package sources handling regarding supply chain security](https://archive.fosdem.org/2026/schedule/event/FFWA7E-transparent-sources-for-arch-linux-packages/).
+   - Organized an [Arch Linux meetup BOF](https://archive.fosdem.org/2026/schedule/event/LMBYTE-arch-linux-meetup-bof/).
+   - Participated to a [Reproducible Build meetup BOF](https://archive.fosdem.org/2026/schedule/event/8ETZS3-reproducible_builds_meetup/).
 - Arch Summit.
 - [Reproducible Build Summit](https://reproducible-builds.org/events/gothenburg2026/).
 
