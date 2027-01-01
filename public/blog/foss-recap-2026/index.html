@@ -205,7 +205,7 @@ Most of them were packages updates but I also added some new packages to the rep
 
     ,
         "url" : "https:\/\/antiz.fr\/blog\/foss-recap-2026\/",
-        "wordCount" : "1423",
+        "wordCount" : "1416",
         "genre" : [ ],
         "keywords" : [ ]
     }
@@ -477,9 +477,9 @@ Most of them were packages updates but I also added some new packages to the rep
 In early 2026, I have <a href="https://lists.archlinux.org/archives/list/arch-devops@lists.archlinux.org/thread/T4O2XBO3YQMWDD6GUMOCCOPB7MRIGCRX/">officially been promoted to &ldquo;full&rdquo; DevOps</a>! &#x1f973;</p>
 <p>I also made several contributions to the Arch Linux infrastructure this year, such as (but not limited to):</p>
 <ul>
-<li><a href="https://gitlab.archlinux.org/archlinux/infrastructure/-/merge_requests/1160">Add IaC to deploy and maintain the new finance.archlinux.org server</a> (metabase server, used to track Arch Linux finances)</li>
-<li><a href="https://gitlab.archlinux.org/archlinux/infrastructure/-/merge_requests/1245">Add IaC to deploy and maintain an <code>arch-img-repro</code> instance</a> (the <code>arch-img-repro</code> project is a little rebuilder I wrote to verify the reproducibility of Arch Linux images, more details in the <a href="/blog/foss-recap-2026/#reproducible-builds"><code>Reproducible Builds</code> chapter</a>)</li>
-<li><a href="https://gitlab.archlinux.org/archlinux/infrastructure/-/merge_requests/1313">Analysed and fixed an issue with our Security Tracker</a> (see also <a href="https://gitlab.archlinux.org/archlinux/infrastructure/-/work_items/898">this related issue</a>)</li>
+<li><a href="https://gitlab.archlinux.org/archlinux/infrastructure/-/merge_requests/1160">Add IaC to deploy and maintain the new finance.archlinux.org server</a> (metabase server, used to track Arch Linux finances).</li>
+<li><a href="https://gitlab.archlinux.org/archlinux/infrastructure/-/merge_requests/1245">Add IaC to deploy and maintain an <code>arch-img-repro</code> instance</a> (the <code>arch-img-repro</code> project is a little rebuilder I wrote to verify the reproducibility of Arch Linux images, more details in the <a href="/blog/foss-recap-2026/#reproducible-builds"><code>Reproducible Builds</code> chapter</a>).</li>
+<li><a href="https://gitlab.archlinux.org/archlinux/infrastructure/-/merge_requests/1313">Analysed and fixed an issue with our Security Tracker</a> (see also <a href="https://gitlab.archlinux.org/archlinux/infrastructure/-/work_items/898">this related issue</a>).</li>
 </ul>
 <h3 id="bumpbuddy">Bumpbuddy</h3>
 <p>A huge amount of work has been done on the Bumpbuddy side and we were able to reach most of the mid / long term goals we presented last year! &#x1f389;<br>
@@ -489,15 +489,15 @@ This has been made possible thanks the collective work and efforts of multiple p
 <li><a href="https://gitlab.archlinux.org/archlinux/bumpbuddy/-/commits/master?ref_type=heads&amp;author=Robin&#43;Candau&amp;committed_after=2026-01-01&amp;committed_before=2027-01-01&amp;page_size=50">I committed a fair amount of various fixes and improvement</a>.</li>
 <li><a href="https://github.com/klausenbusk">klausenbusk</a> worked on <a href="https://gitlab.archlinux.org/archlinux/bumpbuddy/-/merge_requests/24">adding a web dashboard</a> and <a href="https://josie.lol/">josie</a> worked on <a href="https://gitlab.archlinux.org/archlinux/bumpbuddy/-/merge_requests/33">making it look awesome and consistent with other Arch Linux resources</a>. This new dashboard is available at <a href="https://bumpbuddy.archlinux.org/">https://bumpbuddy.archlinux.org/</a>.</li>
 <li><a href="https://leventepolyak.net/">anthraxx</a> worked on <a href="https://gitlab.archlinux.org/archlinux/bumpbuddy/-/merge_requests/20">improving classification of new releases reports</a>.</li>
-<li><a href="https://vdwaa.nl/">jelle</a> worked on <a href="https://github.com/archlinux/archweb/pull/598">integrating Bumpbuddy&rsquo;s data in the Arch Linux website</a>, <em>finally</em> allowing us to entirely get rid of the &ldquo;Flag Package Out-of-Date&rdquo; <em>manual</em> button in favor of Bumpbuddy&rsquo;s automated &ldquo;out-of-date&rdquo; reports.</li>
-<li><a href="https://github.com/klausenbusk">klausenbusk</a> and I worked on <a href="https://gitlab.archlinux.org/archlinux/bumpbuddy/-/merge_requests/40">rewriting Bumpbuddy in Python</a> for a &ldquo;cleaner&rdquo; codebase (makes it easier to work with complex data structure, allows to drop some custom / hacky snippets, and improves overall maintenance).</li>
+<li><a href="https://vdwaa.nl/">jelle</a> worked on <a href="https://github.com/archlinux/archweb/pull/598">integrating Bumpbuddy&rsquo;s data into the Arch Linux website</a>, allowing us to entirely get rid of the &ldquo;Flag Package Out-of-Date&rdquo; manual button in favor of Bumpbuddy&rsquo;s automated &ldquo;out-of-date&rdquo; reports.</li>
+<li><a href="https://github.com/klausenbusk">klausenbusk</a> and I worked on <a href="https://gitlab.archlinux.org/archlinux/bumpbuddy/-/merge_requests/40">rewriting Bumpbuddy in Python</a> for a &ldquo;cleaner&rdquo; codebase (makes it easier to work with complex data structure, allows to drop some custom and sligtly hacky snippets, and improves the overall maintenance).</li>
 </ul>
 <h3 id="tooling">Tooling</h3>
 <h4 id="devtools--pkgctl">Devtools / <code>pkgctl</code></h4>
 <p>As a follow-up to the milestones reached at the Bumpbuddy level, I kept working on its integration into our packaging tooling:</p>
 <ul>
-<li><a href="https://gitlab.archlinux.org/archlinux/devtools/-/merge_requests/338">Add a feature to automatically close Bumpbuddy&rsquo;s &lsquo;out-of-date&rsquo; issue when the matching version of the related package is released</a>.</li>
-<li><a href="https://gitlab.archlinux.org/archlinux/devtools/-/merge_requests/358">Prevent releasing a package if the <code>nvchecker</code> configuration (used by Bumpbuddy) is not present</a> (this change is still in discussion, not merged yet)</li>
+<li><a href="https://gitlab.archlinux.org/archlinux/devtools/-/merge_requests/338">Add a feature to automatically close Bumpbuddy&rsquo;s &lsquo;out-of-date&rsquo; issue when the matching package version pushed to the repo</a>.</li>
+<li><a href="https://gitlab.archlinux.org/archlinux/devtools/-/merge_requests/358">Prevent releasing a package if the <code>nvchecker</code> configuration (used by Bumpbuddy) is not present</a> (this change is still in discussion, not merged yet).</li>
 </ul>
 <h4 id="archiso">archiso</h4>
 <p>I fixed an accessibility issue in our ISO:</p>
@@ -525,21 +525,21 @@ This has been made possible thanks the collective work and efforts of multiple p
 <h3 id="arch-summit-organization">Arch Summit Organization</h3>
 <p>I was part of the organization committee of the 2026 edition of the Arch Summit (a yearly event during which Arch staff meet, socialize and work on multiple subjects), which was held in Hamburg (Germany) with 35 attendees.</p>
 <h2 id="reproducible-builds">Reproducible Builds</h2>
-<p>I was able to work on and participate to a bunch of stuff regarding &ldquo;Reproducible Builds&rdquo; this year!</p>
-<p>On the Arch Linux side, the noticeable achievement are:</p>
+<p>I had the chance to work on and participate to a bunch of subjects regarding &ldquo;Reproducible Builds&rdquo; this year!</p>
+<p>On the Arch Linux side, noticeable achievements are:</p>
 <ul>
 <li><a href="https://hegreberg.io/">Mark</a> and I worked on building a bit-for-bit reproducible Arch Linux Docker image. Check my <a href="https://antiz.fr/blog/archlinux-now-has-a-reproducible-docker-image/">article on the subject</a> for more details.</li>
-<li>I pushed a few fixes to reproducibility checks and documentation of the Arch Linux WSL image. More importantly, we made <a href="https://gitlab.archlinux.org/archlinux/archlinux-wsl/-/merge_requests/82">the &ldquo;Reproducibility check&rdquo; CI stage required to release new images</a> (before that, a failure of this stage would not prevent the image from being released).</li>
-<li>I wrote the <a href="https://gitlab.archlinux.org/archlinux/arch-img-repro">arch-img-repro</a> project, a simple and straightforward rebuilder for Arch Linux images. Currently, the supported images are the Arch Linux Docker image (<a href="https://hub.docker.com/layers/archlinux/archlinux/repro">repro tag</a> - <code>docker.io/archlinux/archlinux:repro</code>) and WSL image (hopefully, I&rsquo;ll be able to add more images in the future as further progress is made regarding reproducible builds for our different images). This project allows to periodically (re)build the supported Arch Linux images, verify their reproducibility status and share results publicly.
+<li>I pushed a few fixes to reproducibility checks and documentation of the Arch Linux WSL image. More importantly, we made <a href="https://gitlab.archlinux.org/archlinux/archlinux-wsl/-/merge_requests/82">the success of the &ldquo;Reproducibility check&rdquo; CI stage a hard requirement to release new images</a> (before that, a failure of this stage would not prevent the image from being released).</li>
+<li>I wrote the <a href="https://gitlab.archlinux.org/archlinux/arch-img-repro">arch-img-repro</a> project, a simple and straightforward rebuilder for Arch Linux images. Currently, the supported images are the Arch Linux Docker image (<a href="https://hub.docker.com/layers/archlinux/archlinux/repro">repro tag</a> - <code>docker.io/archlinux/archlinux:repro</code>) and WSL image. Hopefully, more images will be added in the future as further progress is made regarding reproducible builds for our different images. This project allows to periodically (re)build the supported Arch Linux images, verify their reproducibility status and share public results.
 <ul>
-<li>We currently have an official instance on the Arch Linux infrastructure at <a href="https://reproducible.archlinux.org/images/">https://reproducible.archlinux.org/images/</a>. I&rsquo;m also running an instance on my own infrastructure at <a href="https://arch-img-repro.antiz.fr/">https://arch-img-repro.antiz.fr/</a>.</li>
-<li>Being able to perform such verification builds for images directly via <a href="https://github.com/kpcyrd/rebuilderd">rebuilderd</a> (and consequently deprecate this custom rebuilder) is a desired outcome! I opened <a href="https://github.com/kpcyrd/rebuilderd/issues/299">an upstream issue</a> to track interest of adding support to rebuild images in <code>rebuilderd</code> in parallel.</li>
+<li>We have an official instance of <code>arch-img-repro</code> running on the Arch Linux infrastructure at <a href="https://reproducible.archlinux.org/images/">https://reproducible.archlinux.org/images/</a>. I&rsquo;m also running an instance on my own infrastructure at <a href="https://arch-img-repro.antiz.fr/">https://arch-img-repro.antiz.fr/</a>.</li>
+<li>Being able to perform such verification builds for images directly via <a href="https://github.com/kpcyrd/rebuilderd">rebuilderd</a> (and consequently deprecate this custom rebuilder) is a desired outcome! I opened <a href="https://github.com/kpcyrd/rebuilderd/issues/299">an upstream issue</a> to track interest for adding support to rebuild images in <code>rebuilderd</code> in parallel.</li>
 </ul>
 </li>
 </ul>
 <p>In a broader scope:</p>
 <ul>
-<li>I joined the <a href="https://reproducible-builds.org/events/gothenburg2026/">Reproducible Builds summit 2026 in Gothenburg, Sweden</a></li>
+<li>I joined the <a href="https://reproducible-builds.org/events/gothenburg2026/">Reproducible Builds summit 2026 in Gothenburg, Sweden</a>.</li>
 <li>I got credited as one of the contributors / authors of the <a href="https://reproducible-builds.org/specs/source-date-epoch/">SOURCE_DATE_EPOCH specification</a>.</li>
 <li>I got some of my Reproducible Builds related work and patches covered in some of the <a href="https://reproducible-builds.org">https://reproducible-builds.org</a> monthly reports:
 <ul>
@@ -572,12 +572,12 @@ This has been made possible thanks the collective work and efforts of multiple p
 <h3 id="tooling-1">Tooling</h3>
 <p>I submitted 3 minor fixes and improvements to <code>abuild</code> (Alpine Linux build tool):</p>
 <ul>
-<li><a href="https://gitlab.alpinelinux.org/alpine/abuild/-/merge_requests/584">abuild.conf: use consistent styling</a>.</li>
-<li><a href="https://gitlab.alpinelinux.org/alpine/abuild/-/merge_requests/585">abuild.conf: add <code>ABUILD_PACKAGE_CACHE</code></a>.</li>
-<li><a href="https://gitlab.alpinelinux.org/alpine/abuild/-/merge_requests/586">abuild.conf: add <code>tmpdir</code> to <code>CLEANUP</code> to match default</a>.</li>
+<li><a href="https://gitlab.alpinelinux.org/alpine/abuild/-/merge_requests/584">abuild.conf: use consistent styling</a></li>
+<li><a href="https://gitlab.alpinelinux.org/alpine/abuild/-/merge_requests/585">abuild.conf: add <code>ABUILD_PACKAGE_CACHE</code></a></li>
+<li><a href="https://gitlab.alpinelinux.org/alpine/abuild/-/merge_requests/586">abuild.conf: add <code>tmpdir</code> to <code>CLEANUP</code> to match default</a></li>
 </ul>
 <h2 id="arch-update">Arch-Update</h2>
-<p>Arch-Update got 54 new <a href="https://github.com/Antiz96/arch-update/releases">releases</a> (including a major one), 30+ new <a href="https://github.com/Antiz96/arch-update/graphs/contributors">contributors</a>, as well as a lot of various improvements and new features, including (but not limited to):</p>
+<p><a href="https://github.com/Antiz96/arch-update">Arch-Update</a> got 54 new releases (including a major one), 30+ new <a href="https://github.com/Antiz96/arch-update/graphs/contributors">contributors</a>, as well as a lot of various improvements and new features, including (but not limited to):</p>
 <ul>
 <li><a href="https://somegit.dev/ALHP/ALHP.GO#readme">ALHP</a> checks integration.</li>
 <li>Improvements and fixes regarding the Flatpak support / integration.</li>
@@ -585,7 +585,6 @@ This has been made possible thanks the collective work and efforts of multiple p
 <li>Various minor security fixes / hardening.</li>
 <li>A column based layout and version difference highlighting during updates listing.</li>
 <li>A new colorblind-friendly variants of the systray icons.</li>
-<li>Support for disabling desktop notifications, AUR support and Flatpak support from the configuration file</li>
 <li>A rewrite of the systray applet from Python &#x1f40d; to Rust &#x1f980;.</li>
 <li>Adding the number of pending updates to the systray applet tooltip.</li>
 <li>Configurable pagination support for update lists from the systray applet menu.</li>
@@ -623,7 +622,7 @@ This has been made possible thanks the collective work and efforts of multiple p
 <ul>
 <li>Gave a <a href="https://archive.fosdem.org/2026/schedule/event/FFWA7E-transparent-sources-for-arch-linux-packages/">talk about Arch Linux package sources handling regarding supply chain security</a>.</li>
 <li>Organized an <a href="https://archive.fosdem.org/2026/schedule/event/LMBYTE-arch-linux-meetup-bof/">Arch Linux meetup BOF</a>.</li>
-<li>Participated to a <a href="https://archive.fosdem.org/2026/schedule/event/8ETZS3-reproducible_builds_meetup/">Reproducible Build meetup BOF</a>.</li>
+<li>Participated to the <a href="https://archive.fosdem.org/2026/schedule/event/8ETZS3-reproducible_builds_meetup/">Reproducible Build meetup BOF</a>.</li>
 </ul>
 </li>
 <li>Arch Summit.</li>
@@ -643,9 +642,9 @@ This has been made possible thanks the collective work and efforts of multiple p
 </ul>
 <p>&ndash;</p>
 <p>That&rsquo;s it!</p>
-<p>2026 was yet again a pretty packed year FOSS wise and I&rsquo;m very happy and proud about everything I had the chance to work on and achieve this year! &#x1f603;
-Now looking forward for more FOSS related stuff in 2027! &#x1f60e;</p>
-<p>As always, I&rsquo;d like to conclude by thanking every awesome people I had the chance to meet, spend some time and work with this year. The above accomplishments probably wouldn&rsquo;t have been a thing without them! &#x1f64f;</p>
+<p>2026 was yet again a pretty packed year for me FOSS wise and I&rsquo;m very happy and proud about everything I had the chance to work on and achieve this year! &#x1f603;<br>
+I&rsquo;m already looking forward for more FOSS related stuff in 2027! &#x1f60e;</p>
+<p>As always, I&rsquo;d like to conclude by thanking every awesome people I had the chance to meet, spend some time and work with this year. The above accomplishments wouldn&rsquo;t have been a thing without them! &#x1f64f;</p>
 <p>Happy new year everyone! &#x1f917;</p>
 </div>
     <div class="post__footer">
