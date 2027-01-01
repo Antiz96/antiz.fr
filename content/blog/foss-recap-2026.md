@@ -48,7 +48,7 @@ Here's a quick recap of the noticeable changes added this year:
 - [klausenbusk](https://github.com/klausenbusk) worked on [adding a web dashboard](https://gitlab.archlinux.org/archlinux/bumpbuddy/-/merge_requests/24) and [josie](https://josie.lol/) worked on [making it look awesome and consistent with other Arch Linux resources](https://gitlab.archlinux.org/archlinux/bumpbuddy/-/merge_requests/33). This new dashboard is available at <https://bumpbuddy.archlinux.org/>.
 - [anthraxx](https://leventepolyak.net/) worked on [improving classification of new releases reports](https://gitlab.archlinux.org/archlinux/bumpbuddy/-/merge_requests/20).
 - [jelle](https://vdwaa.nl/) worked on [integrating Bumpbuddy's data into the Arch Linux website](https://github.com/archlinux/archweb/pull/598), allowing us to entirely get rid of the "Flag Package Out-of-Date" manual button in favor of Bumpbuddy's automated "out-of-date" reports.
-- [klausenbusk](https://github.com/klausenbusk) and I worked on [rewriting Bumpbuddy in Python](https://gitlab.archlinux.org/archlinux/bumpbuddy/-/merge_requests/40) for a "cleaner" codebase (makes it easier to work with complex data structure, allows to drop some custom and sligtly hacky snippets, and improves the overall maintenance).
+- [klausenbusk](https://github.com/klausenbusk) and I worked on [rewriting Bumpbuddy in Python](https://gitlab.archlinux.org/archlinux/bumpbuddy/-/merge_requests/40) for a "cleaner" codebase (makes it easier to work with complex data structure, allows to drop some custom and slightly hacky snippets, and improves the overall maintenance).
 
 ### Tooling
 
