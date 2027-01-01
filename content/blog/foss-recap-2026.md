@@ -34,7 +34,7 @@ I made several contributions to the Arch Linux infrastructure, such as (but not 
 
 - [Add IaC to deploy and maintain the new finance.archlinux.org server](https://gitlab.archlinux.org/archlinux/infrastructure/-/merge_requests/921) - metabase server, used to track Arch Linux finances.
 - [Add IaC to deploy and maintain an `arch-img-repro` instance](https://gitlab.archlinux.org/archlinux/infrastructure/-/merge_requests/1245) - The `arch-img-repro` project is a little rebuilder I wrote to verify the reproducibility of Arch Linux images, more details in the [`Reproducible Builds` chapter](#reproducible-builds).
-- [Analysed and fixed an issue with our Security Tracker](https://gitlab.archlinux.org/archlinux/infrastructure/-/merge_requests/1313) - See also [this related isssue](https://gitlab.archlinux.org/archlinux/infrastructure/-/work_items/898).
+- [Analysed and fixed an issue with our Security Tracker](https://gitlab.archlinux.org/archlinux/infrastructure/-/merge_requests/1313) - See also [this related issue](https://gitlab.archlinux.org/archlinux/infrastructure/-/work_items/898).
 
 ### Bumpbuddy
 
@@ -43,7 +43,7 @@ This has been made possible thanks the collective work and efforts of multiple p
 
 Here's a quick recap of the noticeable changes added this year:
 
-- [I commited a fair amount of various fixes and improvement](https://gitlab.archlinux.org/archlinux/bumpbuddy/-/commits/master?ref_type=heads&author=Robin+Candau&committed_after=2026-01-01&committed_before=2027-01-01&page_size=50).
+- [I committed a fair amount of various fixes and improvement](https://gitlab.archlinux.org/archlinux/bumpbuddy/-/commits/master?ref_type=heads&author=Robin+Candau&committed_after=2026-01-01&committed_before=2027-01-01&page_size=50).
 - [klausenbusk](https://github.com/klausenbusk) worked on [adding a web dashboard](https://gitlab.archlinux.org/archlinux/bumpbuddy/-/merge_requests/24) and [josie](https://josie.lol/) worked on [making it look awesome and consistent with other Arch Linux resources](https://gitlab.archlinux.org/archlinux/bumpbuddy/-/merge_requests/33). This new dashboard is available at <https://bumpbuddy.archlinux.org/>.
 - [anthraxx](https://leventepolyak.net/) worked on [improving classification of new releases reports](https://gitlab.archlinux.org/archlinux/bumpbuddy/-/merge_requests/20).
 - [jelle](https://vdwaa.nl/) worked on [integrating Bumpbuddy's data in the Arch Linux website](https://github.com/archlinux/archweb/pull/598), *finally* allowing us to entirely get rid of the "Flag Package Out-of-Date" *manual* button in favor of Bumpbuddy's automated "out-of-date" reports.
